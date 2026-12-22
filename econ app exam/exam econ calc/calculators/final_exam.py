@@ -579,6 +579,24 @@ def c_break_even_salvage(v):
             O("PW of Alternative A", money(pwa)), O("PW of B before salvage", money(pwb))], None
 
 
+def c_quiz6_common_life(v):
+    lives = [int(round(x)) for x in v["lives"]]
+    b_life = int(round(v["b_life"]))
+    if not lives or any(n < 1 for n in lives) or b_life < 1:
+        raise InputError("Enter positive whole-number service lives.")
+    common = math.lcm(*lives)
+    return [K("Common replacement-study period (LCM)", "%d years" % common),
+            K("Model B life for its AW calculation", "%d years" % b_life),
+            O("Rule", "Annualize each model over its own service life; use the LCM as the common repeatability horizon when comparing lives.")], None
+
+
+reg("Final Exam", "Quiz 6: common life and AW basis", "Quiz 6 Question 1: common replacement period and Model B annual-worth period",
+    [Field("lives", "Model service lives (years list)", "4, 6, 7", "list", wide=True),
+     Field("b_life", "Model B service life for AW (years)", "6")], c_quiz6_common_life,
+    "Common period = LCM of the model lives. AW for each model is calculated over its own service life.",
+    kw="quiz 6 stenco AGV common life least common multiple annual worth period")
+
+
 reg("Final Exam", "Break-even salvage from two cash-flow lists", "Module 4: solve the salvage value that makes two alternatives equivalent",
     [Field("a", "Alternative A cash flows (list)", "-15000, -6400, -6400, -6400", "list", wide=True),
      Field("b", "Alternative B cash flows before salvage (list)", "-25000, -5625, -5625, -5625", "list", wide=True),

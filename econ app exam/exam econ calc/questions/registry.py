@@ -5,7 +5,7 @@ GROUPS_A = ["Assignment 1", "Assignment 2", "Assignment 3", "Assignment 4", "Ass
 GROUPS_Q = ["Quiz 1", "Quiz 2", "Quiz 3", "Quiz 4", "Quiz 5"]
 GROUPS_T = ["Tutorial 6", "Tutorial 7", "Tutorial 8", "Tutorial 9"]
 GROUPS_E = ["Module 4 Examples", "Module 5 Examples", "Module 6 Examples",
-            "Replacement Examples", "Maintenance Examples", "Sales Forecast Examples"]
+            "Replacement Examples", "Maintenance Examples", "Sales Forecast Examples", "Quiz 6"]
 
 
 class Question:
